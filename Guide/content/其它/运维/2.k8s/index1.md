@@ -1,5 +1,5 @@
 ---
-title: k8s
+title: k8s1
 weight: 20
 date: 2026-05-25
 draft: false

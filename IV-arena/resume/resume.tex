@@ -60,31 +60,32 @@
 \begin{itemize}
     \item \textbf{编程语言}
     \begin{itemize}
-        \item 深入理解 Go runtime GMP 模型，掌握调度循环、工作窃取、阻塞处理及 goroutine 抢占。
-        \item 掌握 Go 并发编程与源码机制，熟悉 channel、slice、map 等组件的实现原理，理解 select、锁及 context 等核心特性。
-        \item 深入理解 Go 内存管理与性能排查方法，掌握逃逸和泄漏分析、内存分配器与 GC 原理。
-        \item 使用 Gin/GORM 开发 Go 服务，理解路由、中间件、参数校验以及事务处理机制。
+        \item 熟悉 channel、slice、map 等组件的实现原理，理解 select、context 等核心特性。
+        \item 理解 Go runtime GMP 模型，掌握调度循环、工作窃取及阻塞处理。
+        \item 深入学习 Go 内存管理与性能排查方法，掌握逃逸和泄漏分析与 GC 原理。
+        \item 使用 Gin/GORM 开发 Go 服务，理解路由、中间件以及参数校验机制。
         \item 拥有 Vue/React/Android 实战经验，具备多端适应能力。
     \end{itemize}
 
-    \item \textbf{数据库}
+    \item \textbf{数据存储与中间件}
     \begin{itemize}
-        \item 掌握 MySQL InnoDB 存储引擎的 Buffer Pool，事务，MVCC 和锁，索引，内部日志底层以及慢查询的工作原理。
-        \item 掌握 Redis 数据结构与底层实现，熟悉过期删除、持久化等机制，掌握缓存三兄弟问题、双写一致性的解决方案。
-        \item 具备 SQLite 开发与优化经验，理解 WAL 和单 Writer 写入约束，能够通过执行计划、复合索引及批量事务优化查询与写入。
-    \end{itemize}
-    
-    \item \textbf{中间件与工程化}
-    \begin{itemize}
+        \item 熟悉 MySQL InnoDB 的索引、事务、MVCC、锁和日志机制，能够结合执行计划排查慢查询。
+        \item 熟悉 Redis 常用数据结构及持久化机制，理解常见缓存故障和缓存一致性的处理方法。        
         \item 具备基础 RabbitMQ 消息队列的知识，理解消息重复、丢失处理方法；了解 Kafka、RocketMQ 相关选型。
         \item 基本了解 Go 全文检索库 Bleve 的索引结构，理解倒排索引的组织方式和查询的基本流程。
-        \item 熟悉 HTTP/HTTPS、TCP、DNS；结合业务做过 NAT 穿透信令，以及 gRPC + Protobuf。
-        \item 熟悉 Docker 容器化部署技术；实现前后端，转发 Docker Engine API 实现镜像、容器、网络和运行状态管理。
+    \end{itemize}
+
+    \item \textbf{工程交付与稳定性}
+    \begin{itemize}
+        \item 熟悉 Docker 镜像构建与容器化部署，了解 Kubernetes 服务部署、滚动发布、版本回滚和故障恢复流程。
+        \item 了解 CI/CD 流程，理解代码提交后的自动构建、测试、镜像发布和部署环节。
+        \item 会使用 Prometheus、Grafana 监控服务指标，使用 pprof 排查 Go 服务性能问题。
     \end{itemize}
 
     \item \textbf{其他}
     \begin{itemize}
-        \item 热爱编程与开源，熟练使用 Codex/Cursor 等 AI 工具优化工作效率。
+        \item 了解 AI Agent 的工程实现，学习 Claude Code 的工具执行与上下文压缩机制，理解 LangGraph 的任务编排、状态保存与中断恢复
+        \item 热爱编程与开源，熟练使用 Codex 等 AI 工具优化工作效率。
         \item 坚持技术分享与社区建设，发表教学视频与文章 200+，累计 1k+ 点赞收藏。
     \end{itemize}
 \end{itemize}
