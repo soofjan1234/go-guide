@@ -445,4 +445,42 @@ panic 展开过程中 defer 仍按后进先出执行；defer 中再次 panic 会
 
 ---
 
+## 13. 子 goroutine panic 时，main 的 defer 会执行吗
+
+**题目**
+
+```go
+func main() {
+	defer func() {
+		fmt.Println("main defer", recover())
+	}()
+
+	go func() {
+		defer fmt.Println("child defer")
+		panic("boom")
+	}()
+
+	select {} // 让 main 保持阻塞，以便观察子 goroutine 的 panic。
+}
+```
+
+**答案**
+
+```text
+child defer
+panic: boom
+```
+
+**推演**
+
+第 10 题的 `g()` 是一次普通调用，`g` 和 `f` 在同一条调用栈上。这里的 `go` 启动了新的 goroutine。子 goroutine 中的 panic 沿自己的调用栈展开，先执行 `child defer`。随后，未恢复的 panic 让进程退出，仍在阻塞的 `main` 来不及执行自己的 defer。
+
+去掉 `select {}` 后，`main` 可能先正常返回，打印 `main defer <nil>`。这个输出来自 `main` 正常返回时执行的 defer。子 goroutine 此时甚至可能还没开始运行。
+
+**模型**
+
+```text
+先找 panic 发生在哪个 goroutine，再沿这条调用栈找 defer。
+未恢复的 panic 会终止进程，其他 goroutine 的调用栈不会因此展开。
+```
 
